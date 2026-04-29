@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>노무법인 정권 | 정확한 판단, 권리의 실현</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #1a1a1a; --ink-muted: #6b6b6b;
+  --cream: #f5f7fa; --accent: #1b2e5c; --accent-light: #2a4380;
+  --gold: #3d6cb4; --gold-light: #6aabff; --white: #ffffff;
+  --serif: 'Noto Serif KR', serif; --sans: 'Noto Sans KR', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); color: var(--ink); background: var(--cream); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(27,46,92,0.93); backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.08); transition: all 0.4s;
+}
+nav.scrolled { box-shadow: 0 2px 40px rgba(0,0,0,0.18); }
+.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 72px; }
+.nav-brand { font-family: var(--sans); font-size: 1.3rem; font-weight: 700; color: var(--white); text-decoration: none; letter-spacing: -0.01em; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { text-decoration: none; color: rgba(255,255,255,0.65); font-size: 0.88rem; font-weight: 500; transition: color 0.3s; position: relative; }
+.nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1.5px; background:white; transition:width 0.3s; }
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { background: var(--white); color: var(--accent); padding: 0.6rem 1.5rem; border-radius: 4px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+.nav-cta:hover { transform: translateY(-1px); opacity: 0.9; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 1.5px; background: white; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; align-items: center; background: var(--accent); position: relative; overflow: hidden; }
+.hero::before { content:''; position:absolute; top:-20%; right:-5%; width:800px; height:800px; background:radial-gradient(circle,rgba(255,255,255,0.04) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+.hero-inner { max-width: 1300px; margin: 0 auto; padding: 7rem 2.5rem; width: 100%; position: relative; z-index: 1; }
+
+/* 큰 네모 프레임 */
+.hero-frame {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.09);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+.hero-frame-body {
+  display: grid; grid-template-columns: 1fr 1px 1fr;
+  gap: 0; align-items: center;
+}
+.hero-divider {
+  width: 1px; align-self: stretch;
+  background: rgba(255,255,255,0.1);
+  margin: 3rem 0;
+}
+.hero-content { padding: 4rem 3.5rem; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 4.5vw, 4.4rem); font-weight: 900; line-height: 1.2; color: white; letter-spacing: -0.03em; margin-bottom: 1.8rem; }
+.hero h1 .highlight { color: var(--gold-light); }
+.hero h1 .line { display: block; }
+.hero-tagline { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: rgba(255,255,255,0.75); margin-bottom: 1rem; }
+.hero-desc { font-size: 1rem; line-height: 1.9; color: rgba(255,255,255,0.5); margin-bottom: 2.5rem; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary { background: white; color: var(--accent); padding: 1rem 2.2rem; border: none; border-radius: 4px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sans); }
+.btn-primary:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+.btn-secondary { background: transparent; color: white; padding: 1rem 2.2rem; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 4px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--sans); }
+.btn-secondary:hover { border-color: rgba(255,255,255,0.6); }
+
+.hero-visual { padding: 4rem 3.5rem; display: flex; align-items: center; }
+.hero-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 3rem 2.5rem; position: relative; width: 100%; }
+.hero-card::before { content:''; position:absolute; top:0; left:2.5rem; right:2.5rem; height:2px; background:linear-gradient(90deg,var(--gold-light),rgba(255,255,255,0.2)); border-radius:0 0 4px 4px; }
+.hero-card-label { font-size: 0.72rem; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 2rem; }
+.hero-stats { display: flex; flex-direction: column; gap: 1.8rem; }
+.stat-row { display: flex; align-items: baseline; gap: 1.2rem; padding-bottom: 1.8rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+.stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 900; color: var(--gold-light); line-height: 1; min-width: 110px; }
+.stat-num span { font-size: 1.3rem; }
+.stat-title { font-size: 1rem; font-weight: 600; color: white; margin-bottom: 0.3rem; }
+.stat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+/* SECTIONS */
+section { padding: 7rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1rem; }
+.section-title { font-family: var(--serif); font-size: clamp(1.8rem,3vw,2.5rem); font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin-bottom: 1.2rem; }
+.section-desc { font-size: 1rem; line-height: 1.8; color: var(--ink-muted); max-width: 560px; }
+
+/* ABOUT */
+.about { background: white; }
+.about .section-title { color: var(--accent); }
+.about-values-full { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; margin-top: 3.5rem; }
+.value-card { background: #edf1f7; border: 1px solid rgba(27,46,92,0.1); border-radius: 12px; padding: 2rem; transition: all 0.3s; display: flex; align-items: flex-start; gap: 1.2rem; position: relative; overflow: hidden; }
+.value-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg, var(--accent), var(--gold-light)); border-radius: 12px 12px 0 0; }
+.value-card:hover { background: #e2e8f2; border-color: rgba(27,46,92,0.18); box-shadow: 0 8px 30px rgba(27,46,92,0.12); transform: translateY(-3px); }
+.value-icon { width:48px; min-width:48px; height:48px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background:rgba(27,46,92,0.1); }
+.value-card h4 { font-size: 1rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+.value-card p { font-size: 0.88rem; color: var(--ink-muted); line-height: 1.7; }
+
+/* SERVICES */
+.services { background: var(--accent); }
+.services .section-label { color: var(--gold-light); }
+.services .section-title { color: white; }
+.services .section-desc { color: rgba(255,255,255,0.6); }
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.service-card { background: rgba(255,255,255,0.07); border-radius: 16px; padding: 2.5rem; transition: all 0.4s; border: 1px solid rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+.service-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:0; background:linear-gradient(180deg,var(--gold-light),rgba(255,255,255,0.3)); transition:height 0.4s; }
+.service-card:hover::before { height: 100%; }
+.service-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); box-shadow: 0 16px 50px rgba(0,0,0,0.15); }
+.service-num { font-family: var(--serif); font-size: 0.85rem; font-weight: 700; color: var(--gold-light); margin-bottom: 1.2rem; letter-spacing: 0.05em; }
+.service-card h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 0.8rem; }
+.service-card p { font-size: 0.88rem; color: rgba(255,255,255,0.55); line-height: 1.8; }
+.service-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+.service-tag { background: rgba(255,255,255,0.1); padding: 0.35rem 0.8rem; border-radius: 100px; font-size: 0.75rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+/* TEAM */
+.team { background: white; }
+.team .section-title { color: var(--accent); }
+.team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.team-grid-top { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 3.5rem; }
+.team-grid-bottom { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.team-card { background: rgba(27,46,92,0.04); border-radius: 16px; overflow: hidden; transition: all 0.4s; border: 1px solid rgba(27,46,92,0.06); }
+.team-card:hover { transform: translateY(-4px); box-shadow: 0 16px 50px rgba(27,46,92,0.08); border-color: rgba(27,46,92,0.12); }
+.team-photo { width:100%; aspect-ratio:4/5; background: linear-gradient(135deg,rgba(27,46,92,0.06),rgba(27,46,92,0.03)); display:flex; align-items:center; justify-content:center; }
+.team-photo-placeholder { font-size:3.5rem; opacity:0.12; font-family:var(--serif); font-weight:900; color:var(--accent); }
+.team-info { padding: 1.8rem; }
+.team-role { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
+.team-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.team-divider { width: 24px; height: 1.5px; background: var(--gold); margin: 0.8rem 0; }
+.team-spec { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.6; }
+
+.team-card-text { display: flex; align-items: center; min-height: unset; }
+.team-card-text .team-info { padding: 1.8rem 2rem; }
+/* PARTNER */
+.partner-section { margin-top: 4rem; padding: 3rem 2.5rem 2.5rem; background: rgba(27,46,92,0.04); border-radius: 20px; }
+.partner-label { font-size: 0.72rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 0.8rem; }
+.partner-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+.partner-desc { font-size: 0.9rem; color: var(--ink-muted); margin-bottom: 2rem; }
+.partner-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+.partner-card { background: white; border: 1px solid rgba(27,46,92,0.08); border-radius: 14px; padding: 2rem; display: flex; align-items: center; gap: 1.2rem; transition: all 0.3s; text-decoration: none; color: inherit; }
+.partner-card:hover { border-color: rgba(27,46,92,0.15); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(27,46,92,0.08); }
+.partner-icon { width:64px; min-width:64px; height:64px; border-radius:12px; background: rgba(27,46,92,0.06); display:flex; align-items:center; justify-content:center; font-size:2rem; }
+.partner-name { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+.partner-field { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.5; }
+.partner-onestop { margin-top: 1.5rem; text-align: center; padding: 1.5rem; background: rgba(27,46,92,0.04); border-radius: 12px; }
+.partner-onestop p { font-size: 1rem; line-height: 1.9; color: var(--ink-muted); }
+.partner-onestop strong { color: var(--accent); font-weight: 700; }
+
+/* CTA */
+.cta-banner { background: var(--accent); padding: 5rem 2rem; }
+.cta-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.cta-inner h2 { font-family: var(--serif); font-size: clamp(1.6rem,3vw,2.2rem); font-weight: 700; color: white; line-height: 1.45; margin-bottom: 1rem; }
+.cta-inner p { font-size: 0.95rem; color: rgba(255,255,255,0.55); line-height: 1.8; margin-bottom: 2.5rem; }
+.cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-white { background: white; color: var(--accent); padding: 1rem 2.2rem; border: none; border-radius: 4px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s; text-decoration: none; font-family: var(--sans); }
+.btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+.btn-outline-white { background: transparent; color: white; padding: 1rem 2.2rem; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 4px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.3s; text-decoration: none; font-family: var(--sans); }
+.btn-outline-white:hover { border-color: rgba(255,255,255,0.6); }
+
+/* CONTACT */
+.contact { background: white; }
+.contact .section-title { color: var(--accent); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3.5rem; }
+.contact-info-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-card { background: rgba(27,46,92,0.04); border-radius: 12px; padding: 1.8rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: all 0.3s; border: 1px solid rgba(27,46,92,0.06); }
+.contact-card:hover { background: rgba(27,46,92,0.06); }
+.contact-icon { width:44px; height:44px; min-width:44px; border-radius:10px; background:rgba(27,46,92,0.08); display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+.contact-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
+.contact-card p { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.65; }
+.contact-form-wrap { background: rgba(27,46,92,0.04); border-radius: 16px; padding: 2.5rem; border: 1px solid rgba(27,46,92,0.06); }
+.contact-form-wrap h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+.contact-form-wrap > p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 2rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--ink); }
+.form-group input, .form-group textarea, .form-group select { width:100%; padding:0.85rem 1rem; border:1.5px solid rgba(27,46,92,0.1); border-radius:8px; font-size:0.9rem; font-family:var(--sans); background:white; transition:all 0.3s; outline:none; color:var(--ink); }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit { width:100%; padding:1rem; background:var(--accent); color:white; border:none; border-radius:8px; font-size:0.95rem; font-weight:600; cursor:pointer; transition:all 0.3s; font-family:var(--sans); margin-top:0.5rem; }
+.form-submit:hover { background: var(--accent-light); }
+
+/* FOOTER */
+footer { background: var(--accent); color: rgba(255,255,255,0.55); padding: 3.5rem 2rem 2rem; }
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-top { display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; padding-bottom:2.5rem; border-bottom:1px solid rgba(255,255,255,0.1); }
+.footer-brand-name { font-family: var(--serif); font-size: 1.4rem; font-weight: 900; color: white; margin-bottom: 0.8rem; }
+.footer-brand p { font-size: 0.8rem; line-height: 1.7; max-width: 300px; color: rgba(255,255,255,0.5); }
+.footer-links-group { display: flex; gap: 4rem; }
+.footer-col h5 { font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem; }
+.footer-col a { display:block; font-size:0.82rem; color:rgba(255,255,255,0.5); text-decoration:none; margin-bottom:0.6rem; transition:color 0.3s; }
+.footer-col a:hover { color: white; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:2rem; font-size:0.75rem; color:rgba(255,255,255,0.4); }
+.footer-bottom a { color:rgba(255,255,255,0.5); text-decoration:none; margin-left:1.5rem; transition:color 0.3s; }
+.footer-bottom a:hover { color: white; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-frame-body { grid-template-columns: 1fr; }
+  .hero-divider { width: 100%; height: 1px; margin: 0 3.5rem; align-self: auto; }
+  .about-values-full { grid-template-columns: repeat(2,1fr); }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+  .nav-links.open { display:flex; flex-direction:column; position:absolute; top:72px; left:0; right:0; background:rgba(27,46,92,0.97); padding:1.5rem 2rem 2rem; gap:1.2rem; }
+  .nav-links.open a { color: rgba(255,255,255,0.8); }
+  section { padding: 4.5rem 1.2rem; }
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+  .partner-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  .footer-links-group { gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.8rem; text-align: center; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+@media (max-width: 480px) {
+  .team-grid { grid-template-columns: 1fr; }
+  .hero-actions { flex-direction: column; }
+  .about-values-full { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">노무법인 정권</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">회사소개</a></li>
+      <li><a href="#services">서비스</a></li>
+      <li><a href="#team">구성원</a></li>
+      <li><a href="#contact">오시는 길</a></li>
+      <li><a href="news.html">소식 · 칼럼</a></li>
+    </ul>
+    <a href="#consultation" class="nav-cta">무료 상담 신청</a>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+
+    <!-- 큰 네모 프레임 -->
+    <div class="hero-frame">
+
+      <!-- 본문 영역 -->
+      <div class="hero-frame-body">
+
+        <!-- 왼쪽: 메인 텍스트 -->
+        <div class="hero-content">
+          <h1>
+            <span class="line">정확한 판단,</span>
+            <span class="line"><span class="highlight">권리</span>의 실현</span>
+          </h1>
+          <p class="hero-tagline">당신의 정당한 권리를 지켜드립니다.</p>
+          <p class="hero-desc">정확한 법적 판단과 풍부한 실무경험을 바탕으로<br>기업과 근로자 모두의 권리를 지키는 파트너</p>
+          <div class="hero-actions">
+            <a href="#consultation" class="btn-primary">무료 상담 신청 →</a>
+            <a href="#services" class="btn-secondary">서비스 알아보기</a>
+          </div>
+        </div>
+
+        <!-- 구분선 -->
+        <div class="hero-divider"></div>
+
+        <!-- 오른쪽: Why 정권 카드 -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="hero-card-label">Why 정권</div>
+            <div class="hero-stats">
+              <div class="stat-row">
+                <div class="stat-num">15<span>년+</span></div>
+                <div class="stat-info">
+                  <div class="stat-title">노무 자문 경력</div>
+                  <div class="stat-desc">축적된 실무 경험으로 정확한 솔루션 제공</div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-num">10<span>건</span></div>
+                <div class="stat-info">
+                  <div class="stat-title">노동사건 수임건수 제한</div>
+                  <div class="stat-desc">사건 수임건수를 월 10건으로 제한하여 최선의 결과를 창출</div>
+                </div>
+              </div>
+              <div class="stat-row">
+                <div class="stat-num">98<span>%</span></div>
+                <div class="stat-info">
+                  <div class="stat-title">의뢰인 만족도</div>
+                  <div class="stat-desc">정확한 판단과 따뜻한 상담의 결과</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /hero-frame-body -->
+
+    </div><!-- /hero-frame -->
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-label reveal">About Us</div>
+    <h2 class="section-title reveal">노무법인 정권을<br>소개합니다</h2>
+    <p class="section-desc reveal">기업과 근로자, 양측 모두에게 최적의 솔루션을 제공하는 파트너입니다.</p>
+    <div class="about-values-full">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="value-card-text">
+          <h4>권리 보호</h4>
+          <p>사용자와 근로자 모두의 정당한 권리를 보호하는 가치를 추구합니다.</p>
+        </div>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="value-card-text">
+          <h4>예방 관리</h4>
+          <p>급변하는 노동환경에 대한 사전 예방적 접근과 리스크 관리 전략을 제시합니다.</p>
+        </div>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="value-card-text">
+          <h4>실무적 문제해결</h4>
+          <p>단순한 법적 판단을 넘어 실무적이고 현실적인 솔루션을 제공합니다.</p>
+        </div>
+      </div>
+      <div class="value-card reveal reveal-delay-4">
+        <div class="value-card-text">
+          <h4>전문성</h4>
+          <p>경험과 지식을 바탕으로 한 전문적인 조언과 서비스를 제공하는 노무 관리 파트너입니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-label reveal">Services</div>
+    <h2 class="section-title reveal">전문 서비스 분야</h2>
+    <p class="section-desc reveal">노무법인 정권은 기업 자문과 노동사건을 중심으로<br>수준 높은 서비스를 제공합니다.</p>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">01</div>
+        <h3>기업 자문</h3>
+        <p>기업 인사노무 관리 전반에 대한 자문을 제공하여, 상시로 발생할 수 있는 노무 리스크를 차단합니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">취업규칙 점검</span>
+          <span class="service-tag">근로계약 자문</span>
+          <span class="service-tag">급여 아웃소싱</span>
+          <span class="service-tag">노무 리스크 진단</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">02</div>
+        <h3>노동사건 대리</h3>
+        <p>부당해고·부당징계, 임금체불 등 다양한 노동사건에 대해 전문적으로 대리합니다. 노동위원회, 고용노동부 등 행정기관 절차를 체계적으로 수행합니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">부당해고 구제</span>
+          <span class="service-tag">임금체불 해결</span>
+          <span class="service-tag">징계 대응</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">03</div>
+        <h3>직장내 괴롭힘 및 성희롱</h3>
+        <p>직장 내 괴롭힘·성희롱 사건의 조사, 처리 절차 및 예방 교육을 지원합니다. 피해자와 사용자 모두의 입장에서 법적 절차를 안내하고 최적의 해결책을 제시합니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">괴롭힘 사건 처리</span>
+          <span class="service-tag">성희롱 조사</span>
+          <span class="service-tag">예방 교육</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-4">
+        <div class="service-num">04</div>
+        <h3>산업재해</h3>
+        <p>업무상 재해·질병 인정 절차, 산재보험 신청 및 불승인 이의신청 등 산업재해 전반에 걸친 전문적인 지원을 제공합니다. 근로자의 정당한 권리를 끝까지 지켜드립니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">산재 신청</span>
+          <span class="service-tag">불승인 이의신청</span>
+          <span class="service-tag">업무상 재해</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">05</div>
+        <h3>급여 아웃소싱</h3>
+        <p>급여 계산, 4대보험 신고·납부, 연말정산 등 급여 업무 전반을 대행합니다. 복잡한 급여 관리에서 벗어나 핵심 업무에 집중할 수 있도록 지원합니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">급여 계산</span>
+          <span class="service-tag">4대보험 신고</span>
+          <span class="service-tag">연말정산</span>
+        </div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">06</div>
+        <h3>서비스 준비 중</h3>
+        <p>곧 업데이트될 예정입니다.</p>
+        <div class="service-tags">
+          <span class="service-tag">준비 중</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="section-inner">
+    <div class="section-label reveal">Our Team</div>
+    <h2 class="section-title reveal">구성원 소개</h2>
+    <p class="section-desc reveal">각 분야의 전문성과 풍부한 실무 경험을 갖춘<br>노무법인 정권의 전문가를 소개합니다.</p>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-photo"><img src="images/agent1.jpg" alt="대표 노무사" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+        <div class="team-info">
+          <div class="team-role">대표 노무사</div>
+          <div class="team-name">권현애 노무사</div>
+          <div class="team-divider"></div>
+          <div class="team-spec">기업 노무 자문 & 노동사건 전문</div>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-photo"><img src="images/agent2.jpg" alt="이승수 노무사" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;"></div>
+        <div class="team-info">
+          <div class="team-role">부대표 노무사</div>
+          <div class="team-name">이승수 노무사</div>
+          <div class="team-divider"></div>
+          <div class="team-spec">부당해고 · 징계 사건 전문</div>
+        </div>
+      </div>
+      <div class="team-card team-card-text reveal reveal-delay-3">
+        <div class="team-info">
+          <div class="team-role">사무장</div>
+          <div class="team-name">하윤지</div>
+          <div class="team-divider"></div>
+          <div class="team-spec">일정 관리 · 행정 지원</div>
+        </div>
+      </div>
+      <div class="team-card team-card-text reveal reveal-delay-4">
+        <div class="team-info">
+          <div class="team-role">사무장</div>
+          <div class="team-name">손승연</div>
+          <div class="team-divider"></div>
+          <div class="team-spec">사무 총괄 · 고객 관리</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="partner-section reveal">
+      <div class="partner-label">Partner</div>
+      <h3 class="partner-title">파트너 전문가</h3>
+      <p class="partner-desc">노무법인 정권과 함께하는 신뢰할 수 있는 전문 파트너입니다.</p>
+      <div class="partner-grid">
+        <a href="https://taxus.kr/" target="_blank" class="partner-card">
+          <div class="partner-icon"><img src="images/partner1.jpg" alt="택스어스 세무회계" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;"></div>
+          <div>
+            <div class="partner-name">택스어스 세무회계</div>
+            <div class="partner-field">기장 및 신고대리 / 양도소득세 / 상속세<br>증여세 / 세무조사 / 경정청구</div>
+          </div>
+        </a>
+        <a href="https://blog.naver.com/hye_law" target="_blank" class="partner-card">
+          <div class="partner-icon"><img src="images/partner2.jpg" alt="법무사사무소 혜법" style="width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;"></div>
+          <div>
+            <div class="partner-name">법무사사무소 혜법</div>
+            <div class="partner-field">기업법무, 법인등기 / 민사소송<br>민사집행 / 상속, 한정승인</div>
+          </div>
+        </a>
+      </div>
+      <div class="partner-onestop">
+        <p>노무 · 세무 · 법무 — 각 분야 전문가와의 긴밀한 협력<br>기업의 설립부터 운영, 분쟁 해결까지<br><strong>원스톱 토탈 서비스</strong>를 제공합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner">
+    <h2>망설이는 만큼,<br>해결은 늦어집니다.</h2>
+    <p>노무법인 정권은 최신 법령과 판례를 바탕으로<br>귀사의 문제를 빠르고 정확하게 해결합니다.</p>
+    <div class="cta-buttons">
+      <a href="#consultation" class="btn-white">무료 상담 신청 →</a>
+      <a href="tel:010-9185-9575" class="btn-outline-white">전화 상담: 010-9185-9575</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="section-label reveal">Contact</div>
+    <h2 class="section-title reveal">상담 문의</h2>
+    <p class="section-desc reveal">노동 문제, 혼자 고민하지 마세요.<br>노무법인 정권이 함께 하겠습니다.</p>
+    <div class="contact-grid">
+      <div class="contact-info-cards">
+        <div class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon">📍</div>
+          <div><h4>오시는 길</h4><p>경기도 용인시 기흥구 동백죽전대로 444,<br>메디컬센터 C605호</p></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon">📞</div>
+          <div><h4>업무시간</h4><p>대표번호: 010-9185-9575 / 010-4668-3929<br>평일 10:00 ~ 19:00</p></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-3">
+          <div class="contact-icon">✉️</div>
+          <div><h4>이메일</h4><p>cpla_jkfirm@naver.com</p></div>
+        </div>
+        <div class="contact-card reveal reveal-delay-4">
+          <div class="contact-icon">💬</div>
+          <div><h4>카카오톡 상담</h4><p>카카오톡 채널 '노무법인정권' 검색<br>실시간 상담 가능</p></div>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal" id="consultation">
+        <h3>무료 상담 신청</h3>
+        <p>아래 양식을 작성해 주시면, 빠르게 연락드리겠습니다.</p>
+        <div>
+          <div class="form-row">
+            <div class="form-group"><label>이름 *</label><input type="text" placeholder="홍길동"></div>
+            <div class="form-group"><label>연락처 *</label><input type="tel" placeholder="010-0000-0000"></div>
+          </div>
+          <div class="form-group">
+            <label>선택</label>
+            <select>
+              <option value="">선택해 주세요</option>
+              <option>사용자 (기업 · 사업주)</option>
+              <option>근로자</option>
+            </select>
+          </div>
+          <div class="form-group"><label>상담 내용</label><textarea placeholder="상담 받으시려는 내용을 간단히 적어주세요."></textarea></div>
+          <button class="form-submit" onclick="alert('상담 신청이 접수되었습니다.\n빠른 시일 내에 연락드리겠습니다.')">상담 신청하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand-name">노무법인 정권</div>
+        <p>정확한 판단, 권리의 실현.<br>기업과 근로자 모두를 위한 파트너.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h5>서비스</h5>
+          <a href="#services">기업 노무 자문</a>
+          <a href="#services">노동사건 대리</a>
+          <a href="#services">노동관계 컨설팅</a>
+          <a href="#services">교육 · 강의</a>
+        </div>
+        <div class="footer-col">
+          <h5>법인 안내</h5>
+          <a href="#about">회사소개</a>
+          <a href="#team">구성원 소개</a>
+          <a href="#contact">오시는 길</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 노무법인 정권 All rights reserved.</span>
+      <span><a href="#">이용약관</a><a href="#">개인정보처리방침</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50));
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+<!-- 신규 사업장 기초 컨설팅 팝업 배너 -->
+<div class="float-banner" id="floatBanner">
+  <button class="float-banner-close" id="floatBannerClose">✕</button>
+  <div class="float-banner-tag">신규 사업장 특화</div>
+  <div class="float-banner-title">기초 컨설팅</div>
+  <div class="float-banner-desc">
+    근로계약서 · 취업규칙 · 인사양식<br>사업 시작부터 함께합니다
+  </div>
+  <a href="#consultation" class="float-banner-btn" id="floatBannerBtn">무료 상담 신청 →</a>
+</div>
+
+<style>
+.float-banner {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: var(--accent);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+  width: 240px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  animation: bannerSlideIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  opacity: 0;
+}
+@keyframes bannerSlideIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.float-banner.hide {
+  animation: bannerSlideOut 0.3s ease forwards;
+}
+@keyframes bannerSlideOut {
+  to { opacity: 0; transform: translateY(20px) scale(0.95); }
+}
+.float-banner-close {
+  position: absolute; top: 0.7rem; right: 0.8rem;
+  background: none; border: none; color: rgba(255,255,255,0.4);
+  font-size: 0.75rem; cursor: pointer; line-height: 1;
+  transition: color 0.2s;
+}
+.float-banner-close:hover { color: white; }
+.float-banner-tag {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--gold-light); text-transform: uppercase; margin-bottom: 0.5rem;
+}
+.float-banner-title {
+  font-family: var(--serif); font-size: 1.25rem; font-weight: 900;
+  color: white; margin-bottom: 0.6rem; letter-spacing: -0.01em;
+}
+.float-banner-desc {
+  font-size: 0.8rem; line-height: 1.65; color: rgba(255,255,255,0.6);
+  margin-bottom: 1.1rem;
+}
+.float-banner-btn {
+  display: block; text-align: center;
+  background: white; color: var(--accent);
+  padding: 0.6rem 1rem; border-radius: 6px;
+  font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: all 0.2s;
+}
+.float-banner-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+</style>
+
+<script>
+// 팝업 닫기
+document.getElementById('floatBannerClose').addEventListener('click', () => {
+  const b = document.getElementById('floatBanner');
+  b.classList.add('hide');
+  setTimeout(() => b.style.display = 'none', 300);
+});
+// 상담 링크 클릭 시 닫기
+docu
