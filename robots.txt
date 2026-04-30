@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cplajk.com/sitemap.xml
